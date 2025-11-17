@@ -111,7 +111,7 @@ $cari = isset($_POST['cari']) ? mysqli_real_escape_string($db, $_POST['cari']) :
                                           target='_blank'>
                                           Cetak
                                         </a>
-
+                                        
                                         <a class='btn btn-sm btn-primary mb-1'
                                           href='guru/form_ubah.php?NUPTK={$d['NUPTK']}'>
                                           Ubah

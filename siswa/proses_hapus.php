@@ -11,7 +11,7 @@ if (isset($_GET['nis'])) {
   $del = mysqli_query($db, "DELETE FROM tbl_siswa WHERE nis='$nis'") or die(mysqli_error($db));
   if ($del) {
     if ($foto != 'default.png' && file_exists('foto/'.$foto)) unlink('foto/'.$foto);
-    header("Location: index.php?alert=3");
+    header("Location: ../dashboard.php?page=siswa");
   }
 }
 mysqli_close($db);

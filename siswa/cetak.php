@@ -77,7 +77,8 @@ if (!$data) {
       <button class="btn btn-primary" onclick="window.print()">
         <i class="fas fa-print"></i> Cetak Halaman Ini
       </button>
-      <a href="index.php" class="btn btn-secondary">Kembali</a>
+      <a href="../dashboard.php?page=siswa" class="btn btn-secondary">Kembali</a>
+      
     </div>
   </div>
 

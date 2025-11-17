@@ -32,7 +32,7 @@
 
     <li class="menu-item">
       <a href="dashboard.php?page=guru" class="menu-link">
-    <div>Data Guru</div>
+    <div><i class="fa-sharp-duotone fa-solid fa-chalkboard-user"></i>Data Guru</div>
 </a>
 
 
@@ -40,7 +40,7 @@
 
 <li class="menu-item">
       
-<a href="dashboard.php?page=siswa" class="menu-link">
+<a href="dashboard.php?page=siswa" class="menu-link"><i class="fa-duotone fa-thin fa-user"></i>
     <div>Data Siswa</div>
 </a>
 

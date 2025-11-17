@@ -44,7 +44,7 @@ if (isset($_POST['simpan'])) {
 
   $insert = mysqli_query($db, "INSERT INTO tbl_siswa(nis,nama,tempat_lahir,tanggal_lahir,jenis_kelamin,agama,alamat,no_hp,foto) VALUES(
     '$nis','$nama','$tempat_lahir','$tanggal_lahir','$jenis_kelamin','$agama','$alamat','$no_hp','$foto_db')") or die(mysqli_error($db));
-  if ($insert) header("Location: index.php?alert=1");
+  if ($insert) header("Location: ../dashboard.php?page=siswa");
 }
 mysqli_close($db);
 ?>

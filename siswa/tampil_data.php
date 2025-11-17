@@ -1,6 +1,6 @@
 <?php
 // koneksi: pastikan path ke dbconnect.php benar
-require_once __DIR__ . "/../module/dbconnect.php";
+require_once 'config/database.php';
 
 // Pastikan koneksi ok
 if (!$db) {
@@ -109,7 +109,6 @@ if (!$query) {
                             // pastikan kolom sesuai: nis, nama, tempat_lahir, tanggal_lahir, jenis_kelamin, agama, alamat, no_hp, foto
                             $foto = !empty($row['foto']) ? $row['foto'] : 'default.png';
                             // path foto: karena file ada di folder siswa/, dan dipanggil dari dashboard.php (root), kita gunakan path relatif dari root
-                            // jika layout berada di root, gunakan "siswa/foto/..."
                             $foto_src = "siswa/foto/" . $foto;
                             ?>
                             <tr>
@@ -123,13 +122,19 @@ if (!$query) {
                                 <td><?= htmlspecialchars($row['alamat']) ?></td>
                                 <td><?= htmlspecialchars($row['no_hp']) ?></td>
                                 <td>
-                                    <a class="btn btn-sm btn-warning mb-1" 
-                                    href="index.php?page=ubah&nis=<?= urlencode($row['nis']) ?>">Ubah</a>
-
+                                    <div class="d-flex flex-column gap-1">
+                                    <a class="btn btn-sm btn-primary" 
+                                       href="siswa/form_ubah.php?nis=<?= urlencode($row['nis']) ?>">Ubah</a>
 
                                     <a class="btn btn-sm btn-danger"
                                        onclick="return confirm('Yakin hapus data?')"
-                                       href="siswa/proses_hapus.php?id=<?= urlencode($row['nis']) ?>">Hapus</a>
+                                       href="siswa/proses_hapus.php?nis=<?= urlencode($row['nis']) ?>">Hapus</a>
+                                       
+                                    
+                                    <a class="btn btn-sm btn-secondary" 
+                                       href="siswa/cetak.php?nis=<?= urlencode($row['nis']) ?>">cetak</a>
+                                        </div>
+
                                 </td>
                             </tr>
                         <?php
